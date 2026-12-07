@@ -1,0 +1,69 @@
+dataset:
+  name: "DRIVE"
+  data_dir: "data/raw/DRIVE"
+  image_dir: "training/training/images"
+  mask_dir: "training/training/1st_manual"
+  fov_dir: "training/training/mask"
+  test_image_dir: "test/test/images"
+  test_mask_dir: "test/test/1st_manual"
+  test_fov_dir: "test/test/mask"
+  image_ext: ".tif"
+  mask_ext: ".gif"
+  fov_ext: ".gif"
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  apply_denoise: false
+  fov_threshold: 20
+  resize: null
+
+graph:
+  n_segments: 8000
+  compactness: 0.05
+  use_frangi: true
+  frangi_sigmas: [1, 2, 3]
+  vessel_fraction_threshold: 0.5
+
+tiling:
+  enabled: false
+
+gnn:
+  hidden_channels: 64
+  out_channels: 64
+  heads: 4
+  num_layers: 2
+  dropout: 0.2
+
+transformer:
+  d_model: 64
+  nhead: 4
+  num_layers: 1
+  dim_feedforward: 128
+  dropout: 0.2
+  max_nodes_full_attention: 12000
+
+classifier:
+  hidden_dim: 32
+  dropout: 0.1
+
+loss:
+  lambda_bce: 0.5
+  lambda_dice: 0.5
+  dice_smooth: 1.0
+  max_pos_weight: 20.0
+
+training:
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  num_epochs: 100
+  batch_size: 1
+  gradient_accumulation: 1
+  checkpoint_dir: "checkpoints"
+
+inference:
+  binarize_threshold: 0.5
+
+runtime:
+  seed: 42
+  device: cuda

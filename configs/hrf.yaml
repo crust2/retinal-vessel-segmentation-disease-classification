@@ -1,0 +1,29 @@
+dataset:
+  name: "HRF"
+  data_dir: "data/raw/HRF"
+  image_dir: "images"
+  mask_dir: "manual1"
+  fov_dir: "mask"
+  image_ext: ".JPG"
+  mask_ext: ".tif"
+  fov_ext: ".tif"
+  split_ratio: 0.8  # Use random split
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [16, 16]
+  apply_denoise: false
+  fov_threshold: 20
+  resize: null
+
+graph:
+  n_segments: 30000
+  compactness: 8.0
+  use_frangi: true
+  frangi_sigmas: [2, 4, 6]
+  vessel_fraction_threshold: 0.5
+
+tiling:
+  enabled: true
+  tile_size: [1024, 1024]
+  overlap: [256, 256]

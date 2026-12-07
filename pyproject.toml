@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retinal_vessel_segmentation"
+version = "0.1.0"
+description = "Hybrid GAT-Transformer Model for Retinal Vessel Segmentation"
+authors = [
+    { name = "Antigravity", email = "antigravity@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torch-geometric",
+    "scikit-image>=0.22",
+    "opencv-python",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+    "pytest",
+    "tqdm",
+    "pillow",
+    "streamlit",
+    "torchvision",
+    "timm",
+    "openpyxl"
+]
+
+[project.urls]
+Homepage = "https://github.com/example/retinal_vessel_segmentation"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.setuptools]
+packages = ["src", "src.models", "src.training", "src.disease"]

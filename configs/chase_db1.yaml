@@ -1,0 +1,27 @@
+dataset:
+  name: "CHASE_DB1"
+  data_dir: "data/raw/CHASE_DB1"
+  image_dir: "images"
+  mask_dir: "1st_label"
+  fov_dir: "mask"
+  image_ext: ".jpg"
+  mask_ext: ".png"
+  fov_ext: ".png"
+  split_ratio: 0.8  # Use random split
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  apply_denoise: false
+  fov_threshold: 20
+  resize: null
+
+graph:
+  n_segments: 8000
+  compactness: 8.0
+  use_frangi: true
+  frangi_sigmas: [1, 2, 3]
+  vessel_fraction_threshold: 0.5
+
+tiling:
+  enabled: false

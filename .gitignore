@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest
+.pytest_cache/
+
+# Datasets
+data/
+!data/.gitkeep
+
+# Checkpoints & Logs
+checkpoints/
+outputs/
+
+# Virtual environments
+venv/
+.env
+
+# IDEs
+.idea/
+.vscode/
+
+# Streamlit
+.streamlit/

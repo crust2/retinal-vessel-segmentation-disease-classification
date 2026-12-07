@@ -1,0 +1,27 @@
+dataset:
+  name: "STARE"
+  data_dir: "data/raw/STARE"
+  image_dir: "images"
+  mask_dir: "labels-vk"
+  fov_dir: null
+  image_ext: ".ppm"
+  mask_ext: ".ppm"
+  fov_ext: null
+  split_ratio: 0.8  # No official split, use random split
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  apply_denoise: false
+  fov_threshold: 20
+  resize: null
+
+graph:
+  n_segments: 4500
+  compactness: 8.0
+  use_frangi: true
+  frangi_sigmas: [1, 2, 3]
+  vessel_fraction_threshold: 0.5
+
+tiling:
+  enabled: false
